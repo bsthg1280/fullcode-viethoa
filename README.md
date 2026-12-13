@@ -2,14 +2,36 @@
   <img src="poster.png" alt="Full Code Medical Simulation Việt Hoá" width="560" />
 </p>
 
+<h1 align="center">Full Code Medical Simulation — Gói Ngôn Ngữ Tiếng Việt 🩺🇻🇳</h1>
+
+<p align="center">
+  <i>Đưa công cụ mô phỏng cấp cứu lâm sàng chuẩn quốc tế đến gần hơn với cộng đồng Y khoa Việt Nam.</i>
+</p>
+
 ## ⬇️ Tải về Gói Ngôn Ngữ Tiếng Việt (Windows · macOS · Linux)
 
 👉 **[TẢI NGAY FullCode_VietHoa_Pack_Win_Mac_Linux.zip (v0.8)](https://github.com/bsthg1280/fullcode-viethoa/releases/latest/download/FullCode_VietHoa_Pack_Win_Mac_Linux.zip)**
 
 ---
 
-# Hướng Dẫn Cài Đặt Gói Ngôn Ngữ Tiếng Việt cho Full Code Medical Simulation
-*(Mô hình Gói Ngôn Ngữ Bổ Trợ — Không phân phối ứng dụng gốc, tôn trọng bản quyền)*
+## 📖 Giới thiệu về Dự án
+
+### 1. Bản chất & Mục đích cốt lõi
+Đây là dự án cá nhân nhằm **chuyển ngữ (Việt hoá) ứng dụng giả lập cấp cứu Full Code Medical Simulation** sang tiếng Việt.
+- **Giảm rào cản ngoại ngữ khi luyện cấp cứu:** **Full Code** là một trong những nền tảng mô phỏng lâm sàng trực quan nhất hiện nay, tuy nhiên rào cản tiếng Anh chuyên ngành khiến nhiều sinh viên Y và nhân viên y tế (NVYT) Việt Nam ngại tiếp cận hoặc chậm nhịp xử trí trong tình huống khẩn cấp. Dự án giúp người học tập trung trọn vẹn vào tư duy chẩn đoán và phản xạ lâm sàng bằng tiếng mẹ đẻ.
+- **Tôn trọng bản quyền gốc:** Dự án được xây dựng hoàn toàn theo hướng **gói ngôn ngữ bổ trợ (Localization Patch)** — **không bẻ khoá (crack)**, **không phân phối file cài đặt gốc** và không làm ảnh hưởng đến giá trị sản phẩm của nhà phát triển.
+
+### 2. Tiến độ & Nền tảng hỗ trợ
+Hiện tại bản Việt hoá đã hoàn thiện khoảng **80%** (giao diện chính, quy trình khám thực thể, cận lâm sàng, chẩn đoán phân biệt, xử trí và các ca bệnh mẫu).
+- 💻 **PC Windows & macOS (ưu tiên qua giả lập Android như LDPlayer, BlueStacks, MuMu):** Màn hình lớn dễ đọc bệnh án và thao tác cấp cứu, cài đặt 1 chạm và **không ảnh hưởng đến điện thoại chính** (tránh xung đột với VNeID / ứng dụng ngân hàng).
+- 📱 **Điện thoại / Máy tính bảng Android:** Hỗ trợ cài đặt qua công cụ 1 chạm kết nối máy tính (có hỗ trợ cài trực tiếp qua **Ultraview / AnyDesk** cho người chưa rành kỹ thuật).
+- 🍎 **iPhone / iPad (iOS / iPadOS):** Đang trong lộ trình nghiên cứu giải pháp cài đặt tối ưu và hoàn thiện nốt **243+ ca bệnh lâm sàng** cùng hệ thống thuật ngữ giải thích bệnh học.
+
+### 3. Tinh thần cộng đồng & Kỳ vọng tương lai
+- Dự án được xây dựng với **tinh thần đóng góp cho cộng đồng Y khoa Việt Nam là chính**, có bản trải nghiệm miễn phí và luôn hoan nghênh các bác sĩ, giảng viên, sinh viên Y cùng tham gia **góp ý, hiệu đính thuật ngữ chuyên ngành** cho sát với thực tế lâm sàng tại Việt Nam.
+- **Kỳ vọng dài hạn:** Mong muốn lớn nhất của dự án là được chính đội ngũ chủ quản **Full Code (Minerva Medical)** chú ý. Nếu có cơ hội kết nối trong tương lai, tác giả **sẵn sàng đóng góp toàn bộ dữ liệu bản Việt hoá này trực tiếp cho hãng**, để tiếng Việt trở thành ngôn ngữ chính thức ngay trên App Store và Google Play.
+
+---
 
 ---
 
