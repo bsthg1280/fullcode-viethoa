@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Code Việt Hoá — Mô Phỏng Cấp Cứu Lâm Sàng Tiếng Việt</title>
+  <meta name="description" content="Gói chuyển ngữ Tiếng Việt chuẩn thuật ngữ Y khoa cho Full Code Medical Simulation. Không crack, hỗ trợ Windows, macOS, Android & đang phát triển iOS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --navy: #162436;
+      --navy-soft: #1F324B;
+      --muted: #53667A;
+      --border: rgba(22, 36, 54, 0.1);
+      --blue: #4BA3D8;
+      --coral: #E87E5E;
+      --teal: #49A089;
+      --plum: #764F7C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(75,163,216,0.09) 0%, transparent 35%),
+        radial-gradient(circle at 92% 8%, rgba(232,126,94,0.08) 0%, transparent 35%),
+        var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-ribbon {
+      height: 6px; display: flex; width: 100%;
+    }
+    .top-ribbon span:nth-child(1) { flex: 1; background: var(--blue); }
+    .top-ribbon span:nth-child(2) { flex: 1; background: var(--coral); }
+    .top-ribbon span:nth-child(3) { flex: 1; background: var(--teal); }
+    .top-ribbon span:nth-child(4) { flex: 1; background: var(--plum); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 248, 251, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy);
+      height: 48px; overflow: hidden;
+    }
+    .brand img { height: 88px; margin-left: -14px; mix-blend-mode: multiply; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--navy); color: #FFF;
+      box-shadow: 0 10px 24px rgba(22, 36, 54, 0.18);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, #2D8BC7 0%, #3E9A84 100%);
+      color: #FFF; box-shadow: 0 10px 24px rgba(45, 139, 199, 0.25);
+    }
+    .btn-outline {
+      background: #FFF; color: var(--navy); border: 1.5px solid var(--border);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 13.5px; border-radius: 10px; }
+
+    /* Hero */
+    .hero { padding: 52px 0 44px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #FFF; border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 16px; font-size: 12.5px; font-weight: 700; color: #2D7CB0;
+      font-family: 'JetBrains Mono', monospace; margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(22,36,54,0.04);
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    h1 {
+      font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.025em; margin-bottom: 16px;
+    }
+    .grad {
+      background: linear-gradient(95deg, #2D8BC7 0%, #3E9A84 55%, #E07556 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 720px;
+      margin: 0 auto 28px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 38px; }
+    .mockup-frame {
+      max-width: 920px; margin: 0 auto; background: #1A2736; border-radius: 22px;
+      padding: 12px; box-shadow: 0 28px 60px rgba(22, 36, 54, 0.22);
+    }
+    .mockup-frame img { width: 100%; border-radius: 13px; display: block; }
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 920px; margin: 22px auto 0;
+    }
+    .stat {
+      background: #FFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; text-align: left;
+    }
+    .stat strong { display: block; font-size: 20px; font-weight: 800; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; margin-bottom: 34px; }
+    .sec-head h2 { font-size: clamp(24px, 3.4vw, 36px); font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 16px; max-width: 640px; margin: 0 auto; }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feat-card {
+      background: #FFF; border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      border-top: 4px solid var(--blue);
+    }
+    .feat-card:nth-child(2) { border-top-color: var(--teal); }
+    .feat-card:nth-child(3) { border-top-color: var(--coral); }
+    .feat-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .feat-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Pricing / Plans */
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .plan {
+      background: #FFF; border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 30px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.featured {
+      border-color: #2D8BC7;
+      box-shadow: 0 20px 44px rgba(45, 139, 199, 0.14);
+      position: relative;
+    }
+    .badge-pop {
+      position: absolute; top: -13px; right: 24px;
+      background: linear-gradient(90deg, #2D8BC7, #3E9A84); color: #FFF;
+      font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 999px;
+    }
+    .plan-name { font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .plan-price { font-size: 31px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .plan-price small { display: block; font-size: 14.5px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+    .plan-desc { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .plan ul { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .plan li { font-size: 14.5px; position: relative; padding-left: 26px; }
+    .plan li::before { content: "✓"; color: var(--teal); font-weight: 800; position: absolute; left: 0; top: 0; }
+    .plan li.pending::before { content: "⏳"; }
+
+    /* Support / QR Box */
+    .support-wrap {
+      background: #FFF; border: 1px solid var(--border); border-radius: 24px;
+      padding: 34px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px;
+      align-items: center; box-shadow: 0 16px 40px rgba(22,36,54,0.06);
+    }
+    .step-list { display: flex; flex-direction: column; gap: 16px; margin: 20px 0 24px; }
+    .step-row { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 10px; background: var(--navy); color: #FFF;
+      font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-row strong { display: block; font-size: 15.5px; margin-bottom: 2px; }
+    .step-row span { font-size: 14px; color: var(--muted); }
+
+    .qr-box {
+      background: #F6F8FB; border: 1.5px dashed rgba(22, 36, 54, 0.2); border-radius: 18px;
+      padding: 24px; text-align: center;
+    }
+    .qr-box img { max-width: 240px; width: 100%; border-radius: 12px; background: #FFF; padding: 8px; margin-bottom: 12px; }
+    .bank-meta { font-size: 14px; color: var(--navy); }
+    .bank-meta code {
+      display: inline-block; background: #E4EBF3; padding: 3px 8px; border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-top: 4px;
+    }
+    .qr-placeholder {
+      padding: 28px 16px; background: #FFF; border-radius: 12px; font-size: 13.5px; color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: #FFF; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    }
+    summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; font-size: 20px; color: var(--muted); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 42px; text-align: center;
+      font-size: 13.5px; color: var(--muted);
+    }
+    footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .feat-grid, .plans-grid, .support-wrap { grid-template-columns: 1fr; }
+      .support-wrap { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ribbon"><span></span><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo_fullcode.png" alt="Full Code Việt Hoá" />
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Ưu điểm</a>
+        <a href="#plans">Các gói</a>
+        <a href="#register">Đăng ký</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+      <a href="#plans" class="btn btn-primary btn-sm">Tải bản Free / Ủng hộ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill"><span class="dot"></span>FULL CODE v3.8 · GÓI NGÔN NGỮ TIẾNG VIỆT</div>
+      <h1>Cấp cứu trọn nhịp.<br /><span class="grad">Không rào cản ngôn ngữ.</span></h1>
+      <p class="hero-sub">
+        Gói chuyển ngữ chuẩn thuật ngữ Y khoa Việt Nam dành cho Sinh viên Y &amp; Nhân viên Y tế. Không bẻ khoá, không phân phối file lậu — cài tự động chỉ trong 1 chạm bằng AI Agent hoặc bộ cài 1-Click.
+      </p>
+      <div class="hero-ctas">
+        <a id="btn-free-top" href="https://github.com/bsthg1280/fullcode-viethoa/releases/latest" target="_blank" rel="noopener" class="btn btn-outline">
+          ⬇️ Tải bản Cộng đồng (Miễn phí)
+        </a>
+        <a href="#register" class="btn btn-accent">
+          🚀 Ủng hộ &amp; Nhận Bản Đầy Đủ
+        </a>
+      </div>
+      <div class="mockup-frame">
+        <img src="assets/demo_case244.jpg" alt="Ảnh chụp thực tế Full Code Tiếng Việt Ca #244" />
+      </div>
+      <div class="stats-bar">
+        <div class="stat"><strong>~300 ca</strong><span>EM &amp; ALS đã Việt hoá hoàn chỉnh</span></div>
+        <div class="stat"><strong>28.800+</strong><span>Chuỗi UI &amp; lâm sàng đã dịch</span></div>
+        <div class="stat"><strong>Win · Mac · Android</strong><span>Hỗ trợ cài qua Ultraview/AI</span></div>
+        <div class="stat"><strong>iOS / iPadOS</strong><span>Đang nghiên cứu mở rộng</span></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>Vì sao nên dùng Gói Ngôn Ngữ này?</h2>
+        <p>Thiết kế riêng cho người học Y khoa Việt Nam, an toàn tuyệt đối cho thiết bị chính.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <h3>🩺 Chuẩn thuật ngữ Y khoa</h3>
+          <p>Toàn bộ mục Khám thực thể, Cận lâm sàng, Chẩn đoán phân biệt và Can thiệp được Việt hoá mượt mà theo ngữ cảnh lâm sàng.</p>
+        </div>
+        <div class="feat-card">
+          <h3>🛡️ An toàn VNeID &amp; Ngân hàng</h3>
+          <p>Ưu tiên cài trên giả lập Android (PC/Mac) nên không cần bật Tùy chọn nhà phát triển trên điện thoại chính.</p>
+        </div>
+        <div class="feat-card">
+          <h3>🤖 Cài 1 chạm hoặc nhờ AI cài hộ</h3>
+          <p>Có sẵn file cài 1-Click cho Windows/macOS/Linux, tài liệu hướng dẫn cho AI Agent (OpenCode/Antigravity) và hỗ trợ Ultraview.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="sec-head">
+        <h2>Lựa chọn phiên bản phù hợp</h2>
+        <p>Dùng thử miễn phí trước — chỉ đóng góp nếu bạn thực sự cần bản đầy đủ ~300 ca bệnh.</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan">
+          <div>
+            <div class="plan-name">Bản Cộng Đồng</div>
+            <div class="plan-price">0đ <small>/ Miễn phí vĩnh viễn</small></div>
+            <p class="plan-desc">Dành cho bạn muốn trải nghiệm giao diện tiếng Việt và kiểm tra độ mượt trên máy.</p>
+            <ul>
+              <li>Việt hoá đầy đủ giao diện chính, menu, tab Khám &amp; Chẩn đoán</li>
+              <li>Bao gồm 3 ca bệnh mẫu miễn phí + 2 bài hướng dẫn cơ bản</li>
+              <li>Bộ cài 1-Click trên Windows, macOS, Linux</li>
+              <li>Tải công khai trực tiếp từ GitHub Releases</li>
+            </ul>
+          </div>
+          <a href="https://github.com/bsthg1280/fullcode-viethoa/releases/latest" target="_blank" rel="noopener" class="btn btn-outline">
+            Tải miễn phí trên GitHub
+          </a>
+        </div>
+
+        <div class="plan featured">
+          <div class="badge-pop">EARLY SUPPORTER</div>
+          <div>
+            <div class="plan-name">Bản Đồng Hành (Đầy đủ)</div>
+            <div class="plan-price">59.000đ <small>/ Ủng hộ 1 lần · tuỳ tâm thêm (99.000đ sau khi hoàn thiện 100%)</small></div>
+            <p class="plan-desc">Khoản ủng hộ dành cho tác giả để tiếp tục Việt hoá nốt các hạng mục còn lại, hoàn thiện bản dịch, hỗ trợ cài đặt và nâng cấp trong suốt vòng đời dự án.</p>
+            <ul>
+              <li>Tất cả quyền lợi của Bản Cộng Đồng</li>
+              <li>Trọn bộ <strong>~300 ca bệnh lâm sàng (EM &amp; ALS)</strong> đã Việt hoá bằng AI chuẩn thuật ngữ</li>
+              <li>Cấp quyền Google Drive riêng tư gắn chặt theo Gmail của bạn</li>
+              <li>Nhận toàn bộ bản cập nhật khi app gốc lên phiên bản mới hoặc bổ sung tính năng (tra cứu thuật ngữ, Bệnh nhân AI...)</li>
+              <li>Ưu tiên hỗ trợ cài đặt qua Ultraview / AnyDesk</li>
+              <li>Những bạn tham gia đóng góp hiệu chỉnh bản dịch sẽ được <strong>giảm giá ưu đãi</strong> cho các dự án tiếp theo</li>
+              <li class="pending">Ưu tiên tiếp cận bản thử nghiệm iOS / iPadOS khi ra mắt</li>
+            </ul>
+          </div>
+          <div>
+            <a href="#register" class="btn btn-accent" style="width:100%;">Đăng ký nhận quyền truy cập</a>
+            <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.45;">
+              Khoản ủng hộ này dành cho gói ngôn ngữ Tiếng Việt, KHÔNG bao gồm gói Subscription chính chủ của Full Code Medical.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="register">
+      <div class="sec-head">
+        <h2>Cách đăng ký &amp; nhận Bản Đồng Hành</h2>
+        <p>Quy trình gọn trong 3 bước — không mất phí sàn, cấp quyền thẳng vào Gmail của bạn.</p>
+      </div>
+      <div class="support-wrap">
+        <div>
+          <div class="step-list">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Chuyển khoản ủng hộ qua VietQR</strong>
+                <span>Mức ủng hộ từ <b>59.000đ</b> (hoặc tuỳ tâm thêm). Nội dung ghi: <code>FC + Gmail của bạn</code>.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Điền Gmail &amp; gửi ảnh chuyển khoản vào Form</strong>
+                <span>Chọn thiết bị bạn đang dùng (PC Windows / Mac / Android) để được gửi đúng hướng dẫn.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Nhận Email tự động kèm link tải Google Drive</strong>
+                <span>Sau khi đối soát, hệ thống sẽ cấp quyền Google Drive cho đúng Gmail của bạn và gửi mail hướng dẫn ngay.</span>
+              </div>
+            </div>
+          </div>
+          <a id="btn-google-form" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
+            📝 Mở Google Form xác nhận đăng ký
+          </a>
+        </div>
+
+        <div class="qr-box">
+          <div id="qr-container"></div>
+          <div class="bank-meta" id="bank-meta"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2>Câu hỏi thường gặp</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Gói Việt hoá có bẻ khoá (crack) tài khoản trả phí của hãng không?</summary>
+          <p>Tuyệt đối không. Đây chỉ là gói ngôn ngữ bổ trợ giao diện tiếng Việt. Tài khoản, tiến độ học và gói Subscription vẫn do hệ thống Full Code (Minerva Medical) quản lý. Dự án cũng đã chủ động gửi email đề xuất đóng góp toàn bộ bản dịch này cho đội ngũ phát triển gốc.</p>
+        </details>
+        <details>
+          <summary>Cài trên điện thoại có làm lỗi app Ngân hàng hay VNeID không?</summary>
+          <p>Không, nếu bạn cài trên giả lập Android (PC Windows/macOS) thì hoàn toàn không đụng tới điện thoại chính. Nếu cài trên điện thoại Android thật, bạn chỉ cần bật Tùy chọn nhà phát triển 1 lần lúc cài rồi tắt đi ngay là VNeID và app ngân hàng hoạt động bình thường.</p>
+        </details>
+        <details>
+          <summary>Không biết chút nào về công nghệ có tự cài được không?</summary>
+          <p>Được! Bạn có thể dùng video hướng dẫn giao cho AI Agent (OpenCode/Antigravity) tự cài từ A–Z, hoặc nhắn mình hỗ trợ cài trực tiếp qua Ultraview / AnyDesk chỉ mất vài phút.</p>
+        </details>
+        <details>
+          <summary>Khi nào có bản dành cho iPhone / iPad (iOS/iPadOS)?</summary>
+          <p>Toàn bộ dữ liệu tiếng Việt đều dùng lại được cho iOS. Hiện dự án đang tối ưu phương án cài đặt thuận tiện nhất trên iOS và sẽ ưu tiên cập nhật cho các bạn đã đăng ký Bản Đồng Hành.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Full Code Việt Hoá</strong> · Dự án chuyển ngữ cộng đồng phi thương mại hoá app gốc · Tôn trọng bản quyền <strong>Minerva Medical, Inc.</strong></p>
+      <p style="margin-top: 8px;">
+        <a href="https://github.com/bsthg1280/fullcode-viethoa" target="_blank" rel="noopener">GitHub Dự án</a> ·
+        <a href="https://www.tiktok.com/@thang.trann2k3" target="_blank" rel="noopener">TikTok @thang.trann2k3</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =====================================================================
+    // CẤU HÌNH THÔNG TIN CỦA BẠN TẠI ĐÂY (Chỉ cần sửa 5 dòng bên dưới)
+    // =====================================================================
+    const CONFIG = {
+      googleFormUrl: "https://forms.gle/XMFMHqUoAKBfDD9T6", // Form đăng ký Bản Đồng Hành
+      bankId: "TPB",          // Mã ngân hàng VietQR, VD: "MB", "VCB", "TCB", "ACB", "BIDV", "VPB"
+      accountNo: "10007160328", // Số tài khoản ngân hàng của bạn
+      accountName: "TRAN NGUYEN THANG", // Tên chủ tài khoản (VIẾT HOA KHÔNG DẤU)
+      suggestedAmount: 59000, // Số tiền gợi ý trên mã QR (VND)
+      transferNote: "FC VIETHOA"
+    };
+
+    (function initPage() {
+      const formBtn = document.getElementById("btn-google-form");
+      const qrBox = document.getElementById("qr-container");
+      const bankMeta = document.getElementById("bank-meta");
+
+      if (CONFIG.googleFormUrl) {
+        formBtn.href = CONFIG.googleFormUrl;
+      } else {
+        formBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          alert("Bạn cần điền link Google Form vào biến CONFIG.googleFormUrl trong file index.html trước khi sử dụng.");
+        });
+      }
+
+      if (CONFIG.bankId && CONFIG.accountNo) {
+        const qrUrl =
+          `https://img.vietqr.io/image/${encodeURIComponent(CONFIG.bankId)}-${encodeURIComponent(CONFIG.accountNo)}-compact2.png` +
+          `?amount=${CONFIG.suggestedAmount}&addInfo=${encodeURIComponent(CONFIG.transferNote)}` +
+          (CONFIG.accountName ? `&accountName=${encodeURIComponent(CONFIG.accountName)}` : "");
+
+        qrBox.innerHTML = `<img src="${qrUrl}" alt="Mã chuyển khoản VietQR" />`;
+        bankMeta.innerHTML =
+          `<div><strong>${CONFIG.bankId}</strong> · STK: <code>${CONFIG.accountNo}</code></div>` +
+          (CONFIG.accountName ? `<div style="margin-top:4px;">Chủ TK: <strong>${CONFIG.accountName}</strong></div>` : "") +
+          `<div style="margin-top:6px;font-size:12.5px;color:#53667A;">Hoặc quét QR &amp; điền Google Form kế bên</div>`;
+      } else {
+        qrBox.innerHTML = `
+          <div class="qr-placeholder">
+            <strong>[Khung Mã VietQR Tự Động]</strong><br/><br/>
+            Điền <code>bankId</code>, <code>accountNo</code> và <code>accountName</code> vào mục <code>CONFIG</code> trong <code>index.html</code> để tự động tạo mã VietQR chính chủ tại đây.
+          </div>
+        `;
+        bankMeta.innerHTML = `<div style="margin-top:10px;font-size:13px;color:#53667A;">Hỗ trợ tất cả ngân hàng Việt Nam (MB, VCB, TCB, ACB...)</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
